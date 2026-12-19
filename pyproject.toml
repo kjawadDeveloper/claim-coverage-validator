@@ -1,0 +1,69 @@
+[project]
+name = "claim-validator"
+version = "0.1.0"
+description = "Decides whether an insurance claim is covered under a policy, with cited evidence."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dspy>=3.5.0",
+    "fastapi>=0.168.3",
+    "pydantic>=2.14.4",
+    "pypdf>=7.4.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+claim-reset = "claim_validator.cli.reset:main"
+claim-extract = "claim_validator.cli.extract:main"
+claim-eval = "claim_validator.cli.evaluate:main"
+
+[project.optional-dependencies]
+ui = [
+    "streamlit==1.68.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claim_validator"]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".specify", ".opencode", "specs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PLC0415"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "anthropic: runs against the real Anthropic API (needs RUN_ANTHROPIC_TESTS=1 and ANTHROPIC_API_KEY)",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[[tool.mypy.overrides]]
+module = ["dspy", "dspy.*"]
+ignore_missing_imports = true

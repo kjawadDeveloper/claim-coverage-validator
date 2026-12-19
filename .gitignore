@@ -1,0 +1,17 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Local data and generated reports
+data/
+reports/
+
+# Secrets
+.env
+
+# Keep the Spec Kit slash commands (a global gitignore may ignore this folder)
+!.opencode/
