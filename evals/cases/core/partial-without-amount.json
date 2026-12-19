@@ -1,0 +1,15 @@
+{
+  "id": "partial-without-amount",
+  "tags": [
+    "core"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 14 August 2026\nDate Reported: 15 August 2026\n\nDescription: Lightning struck the roof of the dwelling and damaged some tiles. The gutters were already rusted and also came down. I have no repair quote yet.\n",
+  "expected": {
+    "decision": "UNCERTAIN",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  }
+}

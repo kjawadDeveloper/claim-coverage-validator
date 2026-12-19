@@ -1,0 +1,34 @@
+{
+  "id": "car-dui-not-covered",
+  "tags": [
+    "real",
+    "exclusion"
+  ],
+  "policy_file": "car_policy.txt",
+  "claim": "Example Insurance - Claim Report\nClaim Number: CLM-2024-50385\nPolicy Number: POL-2024-CAR-87881\nPolicy Holder: Joris Brouwer\nDate of Incident: 3 November 2024\nIncident Type: Single-vehicle collision\nDescription:\nOn the night of 3 November 2024, at approximately 00:15, the\ninsured vehicle left the road on the R27 near Ridgeway and\nstruck a barrier. No other vehicles were involved.\nA breathalyser test administered by responding officers recorded\na BAC of 0.9 for the policyholder.\nEstimated Damage: EUR 8,200 (front end, airbags deployed)\nThird Party: No\nPolice Report: Yes - Report No. PL-2024-VPA-1723\nAlcohol/Substances: BAC 0.9 confirmed by police breathalyser\n",
+  "expected": {
+    "decision": "NOT_COVERED",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [
+      "Article 5.3"
+    ],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "holder_text": "Joris Brouwer",
+    "policy_number": "POL-2024-CAR-87881",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "claimant_text": "Joris Brouwer",
+    "incident_date": "2024-11-03",
+    "claimed_amount": "8200",
+    "clause_kinds": {
+      "coverage": "coverage",
+      "deductible": "deductible",
+      "Article 5.2": "exclusion",
+      "Article 5.3": "exclusion",
+      "S1": "condition"
+    }
+  }
+}

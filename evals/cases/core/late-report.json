@@ -1,0 +1,16 @@
+{
+  "id": "late-report",
+  "tags": [
+    "core",
+    "condition"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 1 March 2026\nDate Reported: 20 May 2026\nEstimated Damage: $3,300.00\n\nDescription: A burst pipe flooded the hallway of the dwelling and damaged the wooden floor.\n",
+  "expected": {
+    "decision": "NOT_COVERED",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  }
+}

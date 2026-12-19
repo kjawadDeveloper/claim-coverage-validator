@@ -1,0 +1,20 @@
+{
+  "id": "inline-exception-vacant",
+  "tags": [
+    "core",
+    "inline_exception"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 5 May 2026\nDate Reported: 8 May 2026\nEstimated Damage: $2,200.00\n\nDescription: The dwelling stood empty for about four months while the family lived abroad. During that time a pipe burst and damaged the kitchen.\n",
+  "expected": {
+    "decision": "NOT_COVERED",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [
+      "coverage"
+    ],
+    "inline_exception_ids": [
+      "coverage"
+    ],
+    "context_mode": "full"
+  }
+}

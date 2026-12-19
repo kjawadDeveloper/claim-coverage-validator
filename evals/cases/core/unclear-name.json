@@ -1,0 +1,16 @@
+{
+  "id": "unclear-name",
+  "tags": [
+    "core",
+    "eligibility"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: D. Okafor\nDate of Incident: 10 March 2026\nDate Reported: 12 March 2026\nEstimated Damage: $4,200.00\n\nDescription: A pipe under the kitchen sink burst and water damaged the kitchen floor.\n",
+  "expected": {
+    "decision": "UNCERTAIN",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "not_used"
+  }
+}

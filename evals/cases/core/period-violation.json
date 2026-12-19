@@ -1,0 +1,16 @@
+{
+  "id": "period-violation",
+  "tags": [
+    "core",
+    "eligibility"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 3 February 2027\nDate Reported: 5 February 2027\nEstimated Damage: $2,500.00\n\nDescription: A burst pipe in the bathroom damaged the floor of the dwelling.\n",
+  "expected": {
+    "decision": "NOT_COVERED",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "not_used"
+  }
+}

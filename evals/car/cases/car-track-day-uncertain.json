@@ -1,0 +1,36 @@
+{
+  "id": "car-track-day-uncertain",
+  "tags": [
+    "real",
+    "exclusion"
+  ],
+  "policy_file": "car_policy.txt",
+  "claim": "Example Insurance - Claim Report\nClaim Number: CLM-2024-98096\nPolicy Number: POL-2024-CAR-87881\nPolicy Holder: Joris Brouwer\nDate of Incident: 22 November 2024\nIncident Type: Collision\nDescription:\nOn 22 November 2024, the policyholder attended a \"Open Track\nExperience Day\" organised by a local car club at Circuit Park\nNorthvale. Participants drove their personal vehicles on the track\nin an open, non-timed session. There were no lap times recorded\nand no competitive element. While navigating a bend, the insured\nvehicle made contact with the tyre wall at low speed.\nEstimated Damage: EUR 4,100 (front bumper, wheel, suspension arm)\nThird Party: No\nPolice Report: No\nAlcohol/Substances: None\nPolicyholder's Note:\nThis was not a race. There were no competitors, no timing, and\nno prize. It was a casual track day open to the public.\n",
+  "expected": {
+    "decision": "UNCERTAIN",
+    "coverage_clause_ids": [
+      "coverage"
+    ],
+    "exclusion_ids": [
+      "Article 5.2"
+    ],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "holder_text": "Joris Brouwer",
+    "policy_number": "POL-2024-CAR-87881",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "claimant_text": "Joris Brouwer",
+    "incident_date": "2024-11-22",
+    "claimed_amount": "4100",
+    "clause_kinds": {
+      "coverage": "coverage",
+      "deductible": "deductible",
+      "Article 5.2": "exclusion",
+      "Article 5.3": "exclusion",
+      "S1": "condition"
+    }
+  }
+}

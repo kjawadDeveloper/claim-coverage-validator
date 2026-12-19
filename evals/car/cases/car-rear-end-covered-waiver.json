@@ -1,0 +1,34 @@
+{
+  "id": "car-rear-end-covered-waiver",
+  "tags": [
+    "real",
+    "condition"
+  ],
+  "policy_file": "car_policy.txt",
+  "claim": "Example Insurance - Claim Report\nClaim Number: CLM-2024-97345\nPolicy Number: POL-2024-CAR-87881\nPolicy Holder: Joris Brouwer\nDate of Incident: 14 October 2024\nIncident Type: Collision\nDescription:\nOn the evening of 14 October 2024, at approximately 21:30, the\ninsured vehicle was stationary in traffic on the R14 ring road\nin Lindhoven when a third-party vehicle (Norvik Corso, NC-309-IB)\ncollided with the rear of the insured vehicle at low speed.\nThe third-party driver admitted fault at the scene.\nEstimated Damage: EUR 3,400 (rear bumper, taillights, trunk lid)\nThird Party: Yes - identified, insured with Northgate Mutual\nPolice Report: No - parties agreed on-site\nAlcohol/Substances: None reported\n",
+  "expected": {
+    "decision": "COVERED",
+    "coverage_clause_ids": [
+      "coverage"
+    ],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "holder_text": "Joris Brouwer",
+    "policy_number": "POL-2024-CAR-87881",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "claimant_text": "Joris Brouwer",
+    "incident_date": "2024-10-14",
+    "claimed_amount": "3400",
+    "clause_kinds": {
+      "coverage": "coverage",
+      "deductible": "deductible",
+      "Article 5.2": "exclusion",
+      "Article 5.3": "exclusion",
+      "S1": "condition"
+    }
+  }
+}

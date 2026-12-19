@@ -1,0 +1,17 @@
+{
+  "id": "partial-limit",
+  "tags": [
+    "core"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 22 July 2026\nDate Reported: 24 July 2026\nEstimated Damage: $12,000.00\n\nDescription: A fire in the living room destroyed furniture and electronics inside the dwelling.\nItem - Sofa and armchairs: $3,000.00\nItem - Television and audio equipment: $9,000.00\n",
+  "expected": {
+    "decision": "PARTIAL",
+    "coverage_clause_ids": [
+      "coverage"
+    ],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  }
+}

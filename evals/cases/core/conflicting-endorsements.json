@@ -1,0 +1,23 @@
+{
+  "id": "conflicting-endorsements",
+  "tags": [
+    "core",
+    "conflict"
+  ],
+  "policy_file": "boat.md",
+  "claim": "Claimant: Priya Raman\nDate of Incident: 2 June 2026\nDate Reported: 4 June 2026\nEstimated Damage: $900.00\n\nDescription: The hull struck floating debris in the harbour and cracked.\n",
+  "expected": {
+    "decision": "UNCERTAIN",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "holder_text": "Priya Raman",
+    "policy_number": "BC-EVAL-77",
+    "claimant_text": "Priya Raman",
+    "period_start": "2026-05-01",
+    "period_end": "2027-04-30"
+  }
+}

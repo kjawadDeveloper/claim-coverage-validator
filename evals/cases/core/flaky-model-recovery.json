@@ -1,0 +1,37 @@
+{
+  "id": "flaky-model-recovery",
+  "tags": [
+    "core",
+    "flaky_model"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 10 March 2026\nDate Reported: 12 March 2026\nEstimated Damage: $4,200.00\n\nDescription: A pipe under the kitchen sink burst without warning. Water spread across the floor and damaged the cabinets and flooring of the dwelling.\n",
+  "expected": {
+    "decision": "COVERED",
+    "coverage_clause_ids": [
+      "coverage"
+    ],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "claimant_text": "Daniel Okafor",
+    "incident_date": "2026-03-10",
+    "reported_date": "2026-03-12",
+    "claimed_amount": "4200.00",
+    "holder_text": "Daniel Okafor",
+    "policy_number": "HP-EVAL-001",
+    "period_start": "2026-01-01",
+    "period_end": "2026-12-31",
+    "clause_kinds": {
+      "coverage": "coverage",
+      "2.1": "exclusion",
+      "2.2": "exclusion",
+      "2.3": "exclusion",
+      "3.1": "condition",
+      "3.2": "condition",
+      "deductible": "deductible"
+    }
+  }
+}

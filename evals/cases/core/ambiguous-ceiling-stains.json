@@ -1,0 +1,15 @@
+{
+  "id": "ambiguous-ceiling-stains",
+  "tags": [
+    "core"
+  ],
+  "policy_file": "homeowner.md",
+  "claim": "Claimant: Daniel Okafor\nDate of Incident: 2 April 2026\nDate Reported: 5 April 2026\nEstimated Damage: $1,800.00\n\nDescription: Brown stains appeared on the bedroom ceiling. I do not know whether they come from a pipe, from the roof or from older moisture damage.\n",
+  "expected": {
+    "decision": "UNCERTAIN",
+    "coverage_clause_ids": [],
+    "exclusion_ids": [],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  }
+}

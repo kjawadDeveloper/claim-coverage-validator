@@ -1,0 +1,38 @@
+{
+  "id": "car-partial-intentional-damage",
+  "tags": [
+    "real",
+    "exclusion",
+    "partial"
+  ],
+  "policy_file": "car_policy.txt",
+  "claim": "Example Insurance - Claim Report\nClaim Number: CLM-2024-19195\nPolicy Number: POL-2024-CAR-87881\nPolicy Holder: Joris Brouwer\nDate of Incident: 22 August 2024\nIncident Type: Collision\nDescription:\nOn the afternoon of 22 August 2024, at approximately 15:10, the\ninsured vehicle was stationary at a traffic light on the Fenwick Embankment\nin Lindhoven when a third-party vehicle (Veltora Lume, YL-313-NB)\nstruck the rear of the insured vehicle. The third-party driver admitted\nfault at the scene and the details were exchanged.\nAfter the collision the policyholder, in anger, kicked the driver's\ndoor of the insured vehicle and dented it.\nEstimated Damage: EUR 2,600\nItem - Rear bumper and taillight repair: EUR 1,900\nItem - Driver's door dent caused by the policyholder: EUR 700\nThird Party: Yes - identified, insured with Northgate Mutual\nPolice Report: No - parties agreed on-site\nAlcohol/Substances: None reported\n",
+  "expected": {
+    "decision": "PARTIAL",
+    "coverage_clause_ids": [
+      "coverage"
+    ],
+    "exclusion_ids": [
+      "Article 5.1"
+    ],
+    "inline_exception_ids": [],
+    "context_mode": "full"
+  },
+  "expected_extraction": {
+    "holder_text": "Joris Brouwer",
+    "policy_number": "POL-2024-CAR-87881",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "claimant_text": "Joris Brouwer",
+    "incident_date": "2024-08-22",
+    "claimed_amount": "2600",
+    "clause_kinds": {
+      "coverage": "coverage",
+      "deductible": "deductible",
+      "Article 5.1": "exclusion",
+      "Article 5.2": "exclusion",
+      "Article 5.3": "exclusion",
+      "S1": "condition"
+    }
+  }
+}
