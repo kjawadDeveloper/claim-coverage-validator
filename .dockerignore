@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+credentials
+hdp_credentials.json
+data
+reports
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+tests
+specs
+docs
