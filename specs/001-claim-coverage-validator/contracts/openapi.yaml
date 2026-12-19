@@ -1,0 +1,204 @@
+openapi: 3.0.3
+info:
+  title: Claim Coverage Validator
+  version: 1.0.0
+paths:
+  /policies:
+    post:
+      summary: Ingest a policy and split it into identified clauses
+      description: >
+        Body is JSON, or a raw document with its Content-Type. Optional X-Filename header.
+        All inputs are converted to text at ingestion.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                name: {type: string, maxLength: 200}
+                text: {type: string, minLength: 1, maxLength: 200000}
+          text/plain: {schema: {type: string}}
+          text/markdown: {schema: {type: string}}
+          application/pdf: {schema: {type: string, format: binary}}
+          application/vnd.openxmlformats-officedocument.wordprocessingml.document: {schema: {type: string, format: binary}}
+      responses:
+        "201":
+          description: Policy stored (extraction_status may be pending if the model is down)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PolicyCreated"}
+        "413": {$ref: "#/components/responses/InvalidInput"}
+        "415": {$ref: "#/components/responses/InvalidInput"}
+        "422": {$ref: "#/components/responses/InvalidInput"}
+  /claims:
+    post:
+      summary: Ingest a claim report
+      description: Same input forms as POST /policies. Claimed amount is determined in code.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: {type: string, minLength: 1, maxLength: 50000}
+                claimed_amount: {type: string, description: "Optional decimal string, e.g. 1250.00"}
+          text/plain: {schema: {type: string}}
+          text/markdown: {schema: {type: string}}
+          application/pdf: {schema: {type: string, format: binary}}
+          application/vnd.openxmlformats-officedocument.wordprocessingml.document: {schema: {type: string, format: binary}}
+      responses:
+        "201":
+          description: Claim stored (extraction_status may be pending if the model is down)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ClaimCreated"}
+        "413": {$ref: "#/components/responses/InvalidInput"}
+        "415": {$ref: "#/components/responses/InvalidInput"}
+        "422": {$ref: "#/components/responses/InvalidInput"}
+  /validate:
+    post:
+      summary: Decide coverage for a claim under a policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [claim_id, policy_id]
+              properties:
+                claim_id: {type: string}
+                policy_id: {type: string}
+      responses:
+        "200":
+          description: Decision (including UNCERTAIN)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CoverageDecision"}
+        "404":
+          description: Unknown policy or claim (returned before any model call)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "422": {$ref: "#/components/responses/InvalidInput"}
+        "503":
+          description: Extraction or decision model unavailable; no decision produced
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+components:
+  responses:
+    InvalidInput:
+      description: Invalid input; nothing stored
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Clause:
+      type: object
+      required: [clause_id, section, kind, text]
+      properties:
+        clause_id: {type: string, description: "coverage, deductible, or the exclusion's or special condition's own id (for example Article 5.1), unique within the policy"}
+        label: {type: string, nullable: true, description: "The clause's own number or label as written in the text"}
+        section: {type: string}
+        kind: {type: string, enum: [coverage, exclusion, condition, endorsement, limit, deductible, definition, other]}
+        text: {type: string, description: "The clause exactly as it appears in the policy, copied by the model and verified by code"}
+    ExtractionStatus:
+      type: string
+      enum: [pending, ready, failed]
+    PolicyCreated:
+      type: object
+      required: [policy_id, extraction_status, clauses]
+      properties:
+        policy_id: {type: string}
+        extraction_status: {$ref: "#/components/schemas/ExtractionStatus"}
+        holder: {type: string, nullable: true}
+        policy_number: {type: string, nullable: true}
+        period_start: {type: string, format: date, nullable: true}
+        period_end: {type: string, format: date, nullable: true}
+        dropped_fields: {type: array, items: {type: string}}
+        extraction_note:
+          type: string
+          nullable: true
+          description: The model's extraction notes for the policy.
+        extraction_error:
+          type: string
+          nullable: true
+          description: Why extraction failed, for example coverage, exclusion or condition text that could not be verified (starts with `extraction failed:`).
+        model_status:
+          type: string
+          nullable: true
+          enum: [model_unavailable]
+          description: Present when extraction is pending because the model provider is unavailable.
+        clauses:
+          type: array
+          items: {$ref: "#/components/schemas/Clause"}
+    ClaimCreated:
+      type: object
+      required: [claim_id, extraction_status, amount_source]
+      properties:
+        claim_id: {type: string}
+        extraction_status: {$ref: "#/components/schemas/ExtractionStatus"}
+        claimant: {type: string, nullable: true}
+        incident_date: {type: string, format: date, nullable: true}
+        dropped_fields: {type: array, items: {type: string}}
+        claimed_amount: {type: string, nullable: true}
+        amount_source:
+          type: string
+          enum: [submitted, labelled_field, extracted, single_figure, not_found, conflicting_figures, unparseable]
+        model_status:
+          type: string
+          nullable: true
+          enum: [model_unavailable]
+          description: Present when extraction is pending because the model provider is unavailable.
+    Evidence:
+      type: object
+      required: [source, quote]
+      properties:
+        source: {type: string, enum: [clause, policy_field, claim_field]}
+        clause_id: {type: string, nullable: true}
+        field: {type: string, nullable: true}
+        quote: {type: string}
+    CoverageDecision:
+      type: object
+      required: [decision, applicable_coverage, applicable_exclusions, evidence, confidence, notes]
+      properties:
+        decision: {type: string, enum: [COVERED, NOT_COVERED, PARTIAL, UNCERTAIN]}
+        applicable_coverage:
+          type: array
+          items:
+            type: object
+            properties:
+              clause_id: {type: string}
+              section: {type: string}
+        applicable_exclusions:
+          type: array
+          items:
+            type: object
+            properties:
+              clause_id: {type: string}
+              verdict: {type: string, enum: [applies, may_apply]}
+        deductible: {type: string, nullable: true, description: "Only for COVERED or PARTIAL"}
+        covered_amount: {type: string, nullable: true, description: "Only for PARTIAL"}
+        excluded_amount: {type: string, nullable: true, description: "Only for PARTIAL"}
+        payable_amount: {type: string, nullable: true, description: "Only for COVERED or PARTIAL"}
+        evidence:
+          type: array
+          items: {$ref: "#/components/schemas/Evidence"}
+        confidence: {type: number, minimum: 0, maximum: 1}
+        context_mode: {type: string, enum: [full, oversized, not_used]}
+        notes: {type: string}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string, enum: [policy_not_found, claim_not_found, invalid_input, unsupported_media_type, payload_too_large, model_unavailable]}
+            message: {type: string}
+            details: {type: object, nullable: true}
