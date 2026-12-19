@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Coverage Validator: what each API does</title>
+<style>
+  :root{--bg:#f4f6fa;--ink:#1b2333;--muted:#5b6579;--line:#d5dbe6;--accent:#2f5bd8;--code:#17794a;--code-soft:#e1f3ea;--model:#6a3fb5;--model-soft:#eee7fa}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#12203f;color:#fff;padding:22px 20px 16px}
+  header h1{margin:0 0 4px;font-size:24px}header p{margin:0;color:#c8d3ee;max-width:760px}
+  main{max-width:900px;margin:0 auto;padding:18px 20px 60px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs button{flex:1 1 200px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;text-align:left}
+  .tabs button b{display:block;font-size:16px}.tabs button span{font-size:13px;color:var(--muted)}
+  .tabs button[aria-selected=true]{border-color:var(--accent);background:#eaf0ff}
+  .summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+  .summary .pill{padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px}
+  .pill.c{background:var(--code-soft);color:var(--code)}.pill.m{background:var(--model-soft);color:var(--model)}
+  .lead{color:var(--muted);margin:0 0 10px}
+  .head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px;padding:0 4px}
+  .head .c{color:var(--code)}.head .m{color:var(--model)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px;position:relative}
+  .row::before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:2px;background:var(--line);transform:translateX(-1px)}
+  .step{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;cursor:pointer;position:relative;z-index:1;transition:all .2s;opacity:.4}
+  .step.c{grid-column:1;border-left:7px solid var(--code)}
+  .step.m{grid-column:2;border-left:7px solid var(--model)}
+  .step.on{opacity:1}
+  .step.cur{border-color:var(--accent);box-shadow:0 0 0 4px #dbe5ff}
+  .step .n{display:inline-block;background:#1b2333;color:#fff;border-radius:999px;width:22px;height:22px;text-align:center;font-size:12px;line-height:22px;margin-right:6px}
+  .step b{font-size:15.5px}
+  .step p{margin:5px 0 0;font-size:14.5px}
+  .step .more{display:none;margin-top:8px;font-size:13.5px;color:var(--muted)}
+  .step.open .more{display:block}
+  .step code{background:#f0f2f6;border-radius:5px;padding:1px 5px;font:12.5px ui-monospace,Menlo,monospace}
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .io div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+  .io b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+  .ctl{display:flex;gap:8px;margin:10px 0 14px}
+  .ctl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+  .ctl button.p{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .note{background:#fff7e0;border:1px solid #ecd596;border-radius:10px;padding:9px 13px;font-size:14.5px;margin-top:12px}
+  @media(max-width:640px){.row,.head,.io{grid-template-columns:1fr}.step.m,.step.c{grid-column:1}.row::before{display:none}.head{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>What happens when each API is called</h1>
+  <p>The service has three endpoints. For each one, here is what plain code does and what the language model does. Click a step for an example.</p>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="summary" id="summary"></div>
+  <p class="lead" id="lead"></p>
+  <div class="io" id="io"></div>
+  <div class="ctl"><button class="p" id="play">▶ Play</button><button id="next">Next step</button><button id="reset">Reset</button></div>
+  <div class="head"><div class="c">Plain code</div><div class="m">Language model</div></div>
+  <div id="steps"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+const APIS = {
+  policies: {
+    tab: "POST /policies", sub: "Upload a policy",
+    lead: "Stores a policy and pulls its key parts out of it.",
+    in: "A policy file: text, markdown, JSON, PDF or Word.",
+    out: "201 with an id, the extraction status, holder, policy period and the clauses found.",
+    note: "If the model is unreachable the policy is still stored as pending (201) and is extracted later. If extraction cannot be verified after the retries it is marked failed and nothing unverified is kept.",
+    steps: [
+      { k: "c", t: "Read the file", p: "Turns the upload into plain text and rejects files that are too large or the wrong type.", more: "413 too large, 415 unsupported type, 422 invalid. Policies are limited to 200,000 characters." },
+      { k: "c", t: "Store the original text", p: "Saved straight away as pending, and never changed afterwards.", more: "Saving first means a model outage can never lose the document. Every later value is checked against this exact text." },
+      { k: "m", t: "Copy the policy into sections", p: "A small, fast model copies: holder, policy number, period, deductible, the coverage block, each exclusion and each special condition.", more: "It copies; it does not summarise or decide. Example: exclusions: [{ clause_id: \"Article 5.3\", text: \"Driving under the influence ...\" }]." },
+      { k: "c", t: "Check every copied value", p: "Each value must appear in the original text word for word (spaces aside).", more: "A header value that is not found is dropped. Clause text that is not found goes back to the model to fix, a limited number of times, then the policy is marked failed." },
+      { k: "c", t: "Parse and build clauses", p: "Dates and money are read by code. Each section becomes a clause with an id: coverage, deductible, Article 5.3, S1.", more: "An ambiguous date such as 03/04/2026 is treated as unknown, never guessed." },
+      { k: "c", t: "Save and respond", p: "Saved as ready, and the response is returned.", more: "201 { policy_id, extraction_status: \"ready\", holder, policy_number, period_start, period_end, dropped_fields, clauses }" }
+    ]
+  },
+  claims: {
+    tab: "POST /claims", sub: "Upload a claim",
+    lead: "Stores a claim and pulls the facts out of it.",
+    in: "A claim report: text, markdown, JSON, PDF or Word.",
+    out: "201 with an id, the extraction status, the claimant, incident date, claimed amount and where that amount came from.",
+    note: "Same safety net as policies: stored first, pending if the model is down, failed if the facts cannot be verified. The claimant's own statement is kept but never used as evidence.",
+    steps: [
+      { k: "c", t: "Read the file", p: "Turns the upload into plain text and rejects files that are too large or the wrong type.", more: "Claims are limited to 50,000 characters." },
+      { k: "c", t: "Store the original text", p: "Saved straight away as pending, and never changed afterwards.", more: "The same rule as for policies." },
+      { k: "m", t: "Copy the claim into sections", p: "A small model copies: who is claiming, incident date and type, what happened, the damage items, third party, police report, alcohol or substances and the claimant's statement.", more: "Example: third_party: \"Yes - identified, insured with Northgate Mutual\"." },
+      { k: "c", t: "Check every copied value", p: "Each value must appear in the claim text word for word, or it is dropped and listed.", more: "Nothing the model invented can be stored." },
+      { k: "c", t: "Parse dates and money", p: "Code reads the incident date and the amounts. The claimed amount follows a fixed order: submitted, a labelled field, then a single currency figure.", more: "\"Item - Door dent: EUR 700\" lines are parsed by code. If the date is ambiguous it is unknown, not guessed." },
+      { k: "c", t: "Save and respond", p: "Saved as ready, and the response is returned.", more: "201 { claim_id, extraction_status: \"ready\", claimant, incident_date, claimed_amount, amount_source, dropped_fields }" }
+    ]
+  },
+  validate: {
+    tab: "POST /validate", sub: "Decide whether the claim is covered",
+    lead: "Decides whether one claim is covered by one policy, with evidence.",
+    in: "A claim id and a policy id.",
+    out: "200 with COVERED, NOT_COVERED, PARTIAL or UNCERTAIN, the clauses used, quoted evidence, the amounts and notes.",
+    note: "UNCERTAIN is a normal 200 answer meaning a person should look. Only an unreachable model returns 503. The decision is never guessed.",
+    steps: [
+      { k: "c", t: "Load both records", p: "Finds the policy and the claim. An unknown id returns 404 before any model is called.", more: "Nothing is spent on a bad request." },
+      { k: "c", t: "Check they are extracted", p: "A pending document, or a policy from an older extraction version, is extracted now.", more: "The same steps as POST /policies and POST /claims." },
+      { k: "c", t: "Eligibility checks", p: "Is the claimant the policy holder? Is the incident inside the policy period? Was a reporting deadline met?", more: "A clear failure ends here as NOT_COVERED. An unclear name or unknown date ends here as UNCERTAIN. The model is not called." },
+      { k: "m", t: "Select the relevant clauses", p: "The model reads the stored clauses and the claim facts and returns just the ids of the clauses that matter.", more: "Example: [\"coverage\", \"deductible\", \"Article 5.1\", \"S1\"]. An id the policy does not have makes the answer invalid." },
+      { k: "m", t: "Judge the claim", p: "Using only those clauses and the claim facts, the model says which exclusions apply, whether conditions are met, which claimed items are excluded, and quotes its evidence.", more: "It never writes an amount. It names clause ids and item numbers only." },
+      { k: "c", t: "Verify the answer", p: "Every quote must be in the policy word for word, every clause id must exist, every required verdict must be present.", more: "If anything fails the result becomes UNCERTAIN with an explanation." },
+      { k: "c", t: "Apply the rules and work out the money", p: "Code turns the verdicts into the decision and calculates the deductible, the covered amount and the payable amount.", more: "Example: claimed 2,600, excluded item 700, deductible waived: covered 1,900, payable 1,900." },
+      { k: "c", t: "Respond", p: "Returns the decision, evidence, amounts, confidence and notes.", more: "200 { decision, applicable_coverage, applicable_exclusions, deductible, covered_amount, excluded_amount, payable_amount, evidence, confidence, notes }" }
+    ]
+  }
+};
+const $ = id => document.getElementById(id);
+let cur = "policies", shown = 0, timer = null;
+
+function renderTabs() {
+  $("tabs").innerHTML = Object.entries(APIS).map(([k, a]) => '<button data-k="' + k + '" aria-selected="' + (k === cur) + '"><b>' + a.tab + "</b><span>" + a.sub + "</span></button>").join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; stop(); shown = 0; render(); }));
+}
+function render() {
+  renderTabs();
+  const a = APIS[cur];
+  const m = a.steps.filter(s => s.k === "m").length, c = a.steps.length - m;
+  $("summary").innerHTML = '<span class="pill c">' + c + ' plain-code steps</span><span class="pill m">' + m + " model call" + (m === 1 ? "" : "s") + "</span>";
+  $("lead").textContent = a.lead;
+  $("io").innerHTML = "<div><b>You send</b>" + a.in + "</div><div><b>You get back</b>" + a.out + "</div>";
+  $("note").textContent = a.note;
+  $("steps").innerHTML = a.steps.map((s, i) => '<div class="row"><div class="step ' + s.k + (i < shown ? " on" : "") + (i === shown - 1 ? " cur" : "") + '" data-i="' + i + '"><b><span class="n">' + (i + 1) + "</span>" + s.t + "</b><p>" + s.p + '</p><div class="more">' + s.more.replace(/</g, "&lt;") + "</div></div></div>").join("");
+  $("steps").querySelectorAll(".step").forEach(el => el.addEventListener("click", () => { el.classList.toggle("open"); }));
+  $("play").textContent = timer ? "❚❚ Pause" : "▶ Play";
+}
+function step() { const a = APIS[cur]; if (shown < a.steps.length) shown++; render(); const el = document.querySelector(".step.cur"); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); return shown < a.steps.length; }
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+$("play").addEventListener("click", () => { if (timer) { stop(); render(); return; } if (shown >= APIS[cur].steps.length) shown = 0; timer = setInterval(() => { if (!step()) { stop(); render(); } }, 1600); step(); });
+$("next").addEventListener("click", () => { stop(); step(); });
+$("reset").addEventListener("click", () => { stop(); shown = 0; render(); });
+shown = APIS[cur].steps.length; render();
+</script>
+</body>
+</html>
