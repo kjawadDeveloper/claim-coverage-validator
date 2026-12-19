@@ -2,7 +2,7 @@
 
 A backend REST service that decides whether an insurance claim is covered under a policy. It returns a structured decision with quotes from the policy as evidence, and it treats `UNCERTAIN` as a normal answer: when the wording is ambiguous or evidence is missing, it hands the case to a person instead of guessing.
 
-> **Status: implemented.** The service, the CLIs, the offline test suite, the evaluation harness and a Docker setup are in place. It was specified with [GitHub Spec Kit](https://github.com/github/spec-kit) (see `specs/`). The demo recording is the only open item.
+> **Status: implemented.** The service, the CLIs, the offline test suite, the evaluation harness, a Docker setup and a [demo video](#demo) are in place. It was specified with [GitHub Spec Kit](https://github.com/github/spec-kit) (see `specs/`).
 
 **New here?** Open [`docs/explainer.html`](docs/explainer.html) in a browser. It shows, for each of the three APIs, which steps are plain code and which are the language model. It needs no key or network.
 
@@ -269,6 +269,7 @@ streamlit run ui/app.py       # reads the API address from CLAIM_API_URL (defaul
 Dockerfile, docker-compose.yml, .dockerignore   run the API and UI in containers
 scripts/              quick_run.py (API + UI together), run_evals.sh (evaluation in Docker)
 docs/explainer.html   interactive page: what each API does, code versus model
+docs/demo-video.mov   silent screen recording of the three sample claims
 src/claim_validator/  service code, one package per component (see specs/.../plan.md)
 ui/                   optional Streamlit UI; separate from the API service
 tests/                unit, integration (offline), and opt-in provider/UI suites
@@ -348,6 +349,6 @@ uvx --from git+https://github.com/github/spec-kit.git specify init --here --forc
 
 If `uv` is configured with a private package index that returns `401 Unauthorized`, add `--default-index https://pypi.org/simple` after `uvx`.
 
-## Demo **(pending)**
+## Demo
 
-A link to a screen recording of the service running against the sample claims will go here.
+[`docs/demo-video.mov`](docs/demo-video.mov) is a silent screen recording (about 3 minutes, 49 MB) of the service running end to end against the three sample claims: the rear-end collision (`COVERED`), the driving-under-the-influence claim (`NOT_COVERED`) and the track day (`UNCERTAIN`). If your browser does not play it in place, download it.

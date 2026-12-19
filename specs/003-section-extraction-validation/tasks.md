@@ -119,6 +119,7 @@ description: "Dependency-ordered tasks for sectioned extraction and select-then-
 - [X] T060 Re-run the full car set with `scripts/run_evals.sh --runs 3` (by a human): 12 of 12 decisions correct across the four cases, consistency 100%, 0 invariant violations, 0 retries (`reports/docker-20261219-142400/`)
 - [X] T059 [P] Add `--only CASE_ID` (repeatable) to `claim-eval` and `scripts/run_evals.sh` so one case can be re-run cheaply; an unknown id exits 2 with nothing run; tests in `tests/unit/test_eval_runner.py`
 - [X] T061 Mask identifying details in the sample documents with randomly generated fictional values (holder name, date of birth, address, vehicle, plates, policy and claim numbers, police report number, third-party insurer and vehicles, places and the event name) in `tests/fixtures/` and `evals/car/`, keeping policy wording, dates and amounts; the fixtures and the eval cases stay identical. Not yet re-run against the real model
+- [X] T062 Add the demo video `docs/demo-video.mov` (silent screen recording, about 3 minutes, 49 MB) and link it from the README
 
 ## Dependencies & Execution Order
 
