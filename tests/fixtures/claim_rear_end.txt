@@ -1,0 +1,16 @@
+Example Insurance - Claim Report
+Claim Number: CLM-2024-97345
+Policy Number: POL-2024-CAR-87881
+Policy Holder: Joris Brouwer
+Date of Incident: 14 October 2024
+Incident Type: Collision
+Description:
+On the evening of 14 October 2024, at approximately 21:30, the
+insured vehicle was stationary in traffic on the R14 ring road
+in Lindhoven when a third-party vehicle (Norvik Corso, NC-309-IB)
+collided with the rear of the insured vehicle at low speed.
+The third-party driver admitted fault at the scene.
+Estimated Damage: EUR 3,400 (rear bumper, taillights, trunk lid)
+Third Party: Yes - identified, insured with Northgate Mutual
+Police Report: No - parties agreed on-site
+Alcohol/Substances: None reported

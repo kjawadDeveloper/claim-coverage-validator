@@ -1,0 +1,6 @@
+Claimant: John Smith
+Date of Incident: 10 March 2026
+Date Reported: 12 March 2026
+Estimated Damage: $4,200.00
+
+Description: A pipe under the kitchen sink burst and water damaged the kitchen floor.
